@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Plan - CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                Project Roadmap
+            </h1>
+            <a href="index.html" class="flex items-center text-amber-500 hover:text-amber-400">
+                <i data-feather="arrow-left" class="mr-2"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Phase 1 -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <div class="flex items-center mb-4">
+                    <div class="bg-amber-500/20 p-3 rounded-full mr-4">
+                        <i data-feather="check-circle" class="text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-amber-500">Phase 1: Core Functionality</h2>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Dashboard UI Framework</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Basic Investor Listing</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Navigation Structure</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-amber-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Investor Profile Pages</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-amber-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Basic Portfolio Tracking</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <div class="flex items-center mb-4">
+                    <div class="bg-amber-500/20 p-3 rounded-full mr-4">
+                        <i data-feather="activity" class="text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-amber-500">Phase 2: Data Integration</h2>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>CoinGecko API Integration</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Real-time Price Updates</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Portfolio Value Calculation</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Historical Performance Charts</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Risk Analysis Metrics</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <div class="flex items-center mb-4">
+                    <div class="bg-amber-500/20 p-3 rounded-full mr-4">
+                        <i data-feather="zap" class="text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-amber-500">Phase 3: Advanced Features</h2>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Automated Reporting</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Portfolio Rebalancing Tools</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Tax Calculation Module</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Multi-Exchange Integration</span>
+                    </li>
+                    <li class="flex items-start">
+                        <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                        <span>Mobile Responsive Design</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-gray-800 border border-amber-500/30 rounded-lg p-6">
+            <h2 class="text-xl font-bold text-amber-500 mb-4">Current Sprint (2 Weeks)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="border-l-4 border-amber-500 pl-4">
+                    <h3 class="font-medium mb-2">High Priority</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="file-text" class="text-amber-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Complete investor profile pages</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="bar-chart" class="text-amber-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Implement live chart visualizations</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="border-l-4 border-blue-500 pl-4">
+                    <h3 class="font-medium mb-2">Medium Priority</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="database" class="text-blue-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Set up mock API endpoints</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="filter" class="text-blue-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Enhance table filtering/sorting</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
