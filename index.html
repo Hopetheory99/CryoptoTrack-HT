@@ -1,19 +1,421 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #f59e0b #000000;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #f59e0b;
+            border-radius: 4px;
+        }
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div id="vanta-bg" class="fixed inset-0 z-0 opacity-20"></div>
+    
+    <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-black border-b border-amber-500 py-4 px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i data-feather="bar-chart-2" class="text-amber-500 w-8 h-8"></i>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                    CryptoPortfolio Tracker Pro
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="bg-amber-500 hover:bg-amber-600 text-black px-4 py-2 rounded-md font-medium flex items-center space-x-2 glow-on-hover">
+                    <i data-feather="user-plus" class="w-4 h-4"></i>
+                    <span>New Investor</span>
+                </button>
+                <button class="border border-amber-500 text-amber-500 hover:bg-amber-900/30 px-4 py-2 rounded-md font-medium flex items-center space-x-2 glow-on-hover">
+                    <i data-feather="download" class="w-4 h-4"></i>
+                    <span>Export Data</span>
+                </button>
+                <div class="relative group">
+                    <button class="p-2 rounded-full hover:bg-amber-900/20">
+                        <i data-feather="settings" class="w-5 h-5 text-amber-500"></i>
+                    </button>
+                    <div class="absolute right-0 mt-2 w-48 bg-black border border-amber-500 rounded-md shadow-lg py-1 z-20 hidden group-hover:block">
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-900/20">Profile</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-900/20">Settings</a>
+                        <a href="#" class="block px-4 py-2 hover:bg-amber-900/20">Log out</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-black border-r border-amber-500 overflow-y-auto sidebar">
+                <div class="p-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search investors..." class="w-full bg-gray-800 border border-amber-500/30 rounded-md py-2 px-4 pl-10 text-gray-100 focus:outline-none focus:ring-1 focus:ring-amber-500">
+                        <i data-feather="search" class="absolute left-3 top-3 text-amber-500 w-4 h-4"></i>
+                    </div>
+                </div>
+                <nav>
+                    <div class="px-4 py-2 text-sm font-medium text-amber-500 uppercase tracking-wider">Investors</div>
+                    <ul>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <span class="w-2 h-2 rounded-full bg-amber-500 mr-3"></span>
+                                <span class="flex-1">John Crypto</span>
+                                <span class="text-xs bg-amber-900/50 text-amber-300 px-2 py-0.5 rounded-full">+42.5%</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <span class="w-2 h-2 rounded-full bg-red-500 mr-3"></span>
+                                <span class="flex-1">Alice DeFi</span>
+                                <span class="text-xs bg-red-900/50 text-red-300 px-2 py-0.5 rounded-full">-12.3%</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <span class="w-2 h-2 rounded-full bg-green-500 mr-3"></span>
+                                <span class="flex-1">Bob MemeLord</span>
+                                <span class="text-xs bg-green-900/50 text-green-300 px-2 py-0.5 rounded-full">+230.7%</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <span class="w-2 h-2 rounded-full bg-blue-500 mr-3"></span>
+                                <span class="flex-1">Eva AI</span>
+                                <span class="text-xs bg-blue-900/50 text-blue-300 px-2 py-0.5 rounded-full">+78.2%</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="px-4 py-2 text-sm font-medium text-amber-500 uppercase tracking-wider mt-4">Categories</div>
+                    <ul>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <i data-feather="cpu" class="w-4 h-4 mr-3 text-blue-500"></i>
+                                <span>AI Tokens</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <i data-feather="dollar-sign" class="w-4 h-4 mr-3 text-green-500"></i>
+                                <span>DeFi</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <i data-feather="smile" class="w-4 h-4 mr-3 text-yellow-500"></i>
+                                <span>Memecoins</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="flex items-center px-4 py-3 text-gray-300 hover:bg-amber-900/20 group">
+                                <i data-feather="zap" class="w-4 h-4 mr-3 text-purple-500"></i>
+                                <span>Layer 1</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <div class="mb-6 flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-amber-500">Investor Dashboard</h2>
+                    <div class="flex space-x-3">
+                        <button class="bg-amber-500 hover:bg-amber-600 text-black px-3 py-1 rounded-md text-sm font-medium flex items-center space-x-1 glow-on-hover">
+                            <i data-feather="refresh-cw" class="w-3 h-3"></i>
+                            <span>Refresh</span>
+                        </button>
+                        <button class="border border-amber-500 text-amber-500 hover:bg-amber-900/30 px-3 py-1 rounded-md text-sm font-medium flex items-center space-x-1 glow-on-hover">
+                            <i data-feather="file-text" class="w-3 h-3"></i>
+                            <span>Generate Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Overview Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-400">Total Investors</p>
+                                <h3 class="text-2xl font-bold mt-1">24</h3>
+                            </div>
+                            <div class="p-2 bg-amber-900/20 rounded-md">
+                                <i data-feather="users" class="w-5 h-5 text-amber-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-amber-400 mt-2 flex items-center">
+                            <i data-feather="trending-up" class="w-3 h-3 mr-1"></i>
+                            <span>+5 this month</span>
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-400">Total Portfolio Value</p>
+                                <h3 class="text-2xl font-bold mt-1">$3.42M</h3>
+                            </div>
+                            <div class="p-2 bg-amber-900/20 rounded-md">
+                                <i data-feather="dollar-sign" class="w-5 h-5 text-amber-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-green-400 mt-2 flex items-center">
+                            <i data-feather="trending-up" class="w-3 h-3 mr-1"></i>
+                            <span>+12.4% this week</span>
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-400">Avg. ROI</p>
+                                <h3 class="text-2xl font-bold mt-1">+47.8%</h3>
+                            </div>
+                            <div class="p-2 bg-amber-900/20 rounded-md">
+                                <i data-feather="percent" class="w-5 h-5 text-amber-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-green-400 mt-2 flex items-center">
+                            <i data-feather="trending-up" class="w-3 h-3 mr-1"></i>
+                            <span>+8.2% this month</span>
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm text-gray-400">Risk Flags</p>
+                                <h3 class="text-2xl font-bold mt-1">9</h3>
+                            </div>
+                            <div class="p-2 bg-amber-900/20 rounded-md">
+                                <i data-feather="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-red-400 mt-2 flex items-center">
+                            <i data-feather="alert-circle" class="w-3 h-3 mr-1"></i>
+                            <span>3 high priority</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Investors Table -->
+                <div class="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden mb-6">
+                    <div class="px-4 py-3 border-b border-gray-700 flex justify-between items-center">
+                        <h3 class="font-medium text-amber-500">All Investors</h3>
+                        <div class="flex space-x-2">
+                            <button class="p-1 rounded hover:bg-gray-700">
+                                <i data-feather="filter" class="w-4 h-4 text-gray-400"></i>
+                            </button>
+                            <button class="p-1 rounded hover:bg-gray-700">
+                                <i data-feather="columns" class="w-4 h-4 text-gray-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-700 text-gray-300 text-left">
+                                <tr>
+                                    <th class="px-4 py-3 font-medium">Name</th>
+                                    <th class="px-4 py-3 font-medium">Portfolio Value</th>
+                                    <th class="px-4 py-3 font-medium">ROI</th>
+                                    <th class="px-4 py-3 font-medium">Risk Flags</th>
+                                    <th class="px-4 py-3 font-medium">Top Asset</th>
+                                    <th class="px-4 py-3 font-medium text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-700">
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-amber-900/20 flex items-center justify-center">
+                                                <i data-feather="user" class="w-4 h-4 text-amber-500"></i>
+                                            </div>
+                                            <span>John Crypto</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">$248,750</td>
+                                    <td class="px-4 py-3 text-green-400">+42.5%</td>
+                                    <td class="px-4 py-3">
+                                        <span class="text-xs bg-red-900/50 text-red-300 px-2 py-0.5 rounded-full">Concentration Risk</span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center">
+                                            <span class="w-2 h-2 rounded-full bg-amber-500 mr-2"></span>
+                                            <span>ETH (58%)</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="p-1 rounded hover:bg-gray-700 text-amber-500">
+                                            <i data-feather="eye" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-1 rounded hover:bg-gray-700 text-gray-400">
+                                            <i data-feather="edit" class="w-4 h-4"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-red-900/20 flex items-center justify-center">
+                                                <i data-feather="user" class="w-4 h-4 text-red-500"></i>
+                                            </div>
+                                            <span>Alice DeFi</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">$87,420</td>
+                                    <td class="px-4 py-3 text-red-400">-12.3%</td>
+                                    <td class="px-4 py-3">
+                                        <span class="text-xs bg-yellow-900/50 text-yellow-300 px-2 py-0.5 rounded-full">Volatility</span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center">
+                                            <span class="w-2 h-2 rounded-full bg-green-500 mr-2"></span>
+                                            <span>UNI (35%)</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="p-1 rounded hover:bg-gray-700 text-amber-500">
+                                            <i data-feather="eye" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-1 rounded hover:bg-gray-700 text-gray-400">
+                                            <i data-feather="edit" class="w-4 h-4"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-700/50">
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="w-8 h-8 rounded-full bg-green-900/20 flex items-center justify-center">
+                                                <i data-feather="user" class="w-4 h-4 text-green-500"></i>
+                                            </div>
+                                            <span>Bob MemeLord</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">$1,245,000</td>
+                                    <td class="px-4 py-3 text-green-400">+230.7%</td>
+                                    <td class="px-4 py-3">
+                                        <span class="text-xs bg-red-900/50 text-red-300 px-2 py-0.5 rounded-full">Extreme Risk</span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center">
+                                            <span class="w-2 h-2 rounded-full bg-yellow-500 mr-2"></span>
+                                            <span>PEPE (92%)</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button class="p-1 rounded hover:bg-gray-700 text-amber-500">
+                                            <i data-feather="eye" class="w-4 h-4"></i>
+                                        </button>
+                                        <button class="p-1 rounded hover:bg-gray-700 text-gray-400">
+                                            <i data-feather="edit" class="w-4 h-4"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="px-4 py-3 border-t border-gray-700 flex justify-between items-center text-sm text-gray-400">
+                        <span>Showing 1 to 3 of 24 investors</span>
+                        <div class="flex space-x-2">
+                            <button class="p-1 rounded hover:bg-gray-700 disabled:opacity-50" disabled>
+                                <i data-feather="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button class="w-8 h-8 rounded bg-amber-900/20 text-amber-500 font-medium">1</button>
+                            <button class="w-8 h-8 rounded hover:bg-gray-700">2</button>
+                            <button class="w-8 h-8 rounded hover:bg-gray-700">3</button>
+                            <span class="px-2">...</span>
+                            <button class="w-8 h-8 rounded hover:bg-gray-700">8</button>
+                            <button class="p-1 rounded hover:bg-gray-700">
+                                <i data-feather="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 lg:col-span-2">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-medium text-amber-500">Portfolio Growth</h3>
+                            <div class="flex space-x-2">
+                                <button class="text-xs px-2 py-1 rounded bg-amber-900/20 text-amber-500">7D</button>
+                                <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">1M</button>
+                                <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">3M</button>
+                                <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">1Y</button>
+                            </div>
+                        </div>
+                        <div class="h-64 bg-gray-900/50 rounded flex items-center justify-center">
+                            <p class="text-gray-500">Portfolio growth chart visualization</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-medium text-amber-500">Asset Allocation</h3>
+                            <button class="text-xs px-2 py-1 rounded hover:bg-gray-700 flex items-center">
+                                <i data-feather="download" class="w-3 h-3 mr-1"></i>
+                                <span>Export</span>
+                            </button>
+                        </div>
+                        <div class="h-64 bg-gray-900/50 rounded flex items-center justify-center">
+                            <p class="text-gray-500">Pie chart visualization</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xf59e0b,
+            backgroundColor: 0x111827,
+            size: 0.7
+        });
+
+        // Feather icons
+        feather.replace();
+    </script>
+</body>
 </html>
