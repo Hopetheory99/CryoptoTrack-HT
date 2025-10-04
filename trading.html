@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Tools - CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+        .trading-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                Advanced Trading Tools
+            </h1>
+            <a href="index.html" class="flex items-center text-amber-500 hover:text-amber-400">
+                <i data-feather="arrow-left" class="mr-2"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Trading Pair Analyzer -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover trading-card">
+                <div class="flex items-center mb-4">
+                    <div class="bg-amber-500/20 p-3 rounded-full mr-4">
+                        <i data-feather="bar-chart-2" class="text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold">Pair Analyzer</h2>
+                </div>
+                <p class="text-gray-400 mb-4">Compare and analyze trading pairs with advanced metrics and correlation data.</p>
+                <button class="w-full bg-amber-500 hover:bg-amber-600 text-black py-2 rounded-md font-medium">
+                    Launch Analyzer
+                </button>
+            </div>
+
+            <!-- Risk Calculator -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover trading-card">
+                <div class="flex items-center mb-4">
+                    <div class="bg-amber-500/20 p-3 rounded-full mr-4">
+                        <i data-feather="alert-triangle" class="text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold">Risk Calculator</h2>
+                </div>
+                <p class="text-gray-400 mb-4">Calculate position sizes and risk exposure based on your trading strategy.</p>
+                <button class="w-full bg-amber-500 hover:bg-amber-600 text-black py-2 rounded-md font-medium">
+                    Calculate Risk
+                </button>
+            </div>
+
+            <!-- Backtesting Tool -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover trading-card">
+                <div class="flex items-center mb-4">
+                    <div class="bg-amber-500/20 p-3 rounded-full mr-4">
+                        <i data-feather="repeat" class="text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold">Backtesting</h2>
+                </div>
+                <p class="text-gray-400 mb-4">Test your trading strategies against historical market data.</p>
+                <button class="w-full bg-amber-500 hover:bg-amber-600 text-black py-2 rounded-md font-medium">
+                    Start Backtest
+                </button>
+            </div>
+        </div>
+
+        <!-- Trading Signals Section -->
+        <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-amber-500">Live Trading Signals</h2>
+                <div class="flex space-x-2">
+                    <button class="text-xs px-2 py-1 rounded bg-amber-900/20 text-amber-500">15m</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">1h</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">4h</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">1d</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-700 text-gray-300 text-left">
+                        <tr>
+                            <th class="px-4 py-3 font-medium">Pair</th>
+                            <th class="px-4 py-3 font-medium">Timeframe</th>
+                            <th class="px-4 py-3 font-medium">Signal</th>
+                            <th class="px-4 py-3 font-medium">Strength</th>
+                            <th class="px-4 py-3 font-medium">Price</th>
+                            <th class="px-4 py-3 font-medium text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-4 py-3 font-medium">BTC/USDT</td>
+                            <td class="px-4 py-3">4h</td>
+                            <td class="px-4 py-3 text-green-400">Strong Buy</td>
+                            <td class="px-4 py-3">
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">$42,350</td>
+                            <td class="px-4 py-3 text-right">
+                                <button class="text-green-500 hover:text-green-400">
+                                    <i data-feather="eye" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-4 py-3 font-medium">ETH/USDT</td>
+                            <td class="px-4 py-3">1h</td>
+                            <td class="px-4 py-3 text-amber-400">Neutral</td>
+                            <td class="px-4 py-3">
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-amber-500 h-2.5 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">$2,280</td>
+                            <td class="px-4 py-3 text-right">
+                                <button class="text-amber-500 hover:text-amber-400">
+                                    <i data-feather="eye" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-700/50">
+                            <td class="px-4 py-3 font-medium">SOL/USDT</td>
+                            <td class="px-4 py-3">15m</td>
+                            <td class="px-4 py-3 text-red-400">Sell</td>
+                            <td class="px-4 py-3">
+                                <div class="w-full bg-gray-700 rounded-full h-2.5">
+                                    <div class="bg-red-500 h-2.5 rounded-full" style="width: 65%"></div>
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">$98.20</td>
+                            <td class="px-4 py-3 text-right">
+                                <button class="text-red-500 hover:text-red-400">
+                                    <i data-feather="eye" class="w-4 h-4"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TradingView Chart -->
+        <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-amber-500">Advanced Charting</h2>
+                <div class="flex space-x-2">
+                    <button class="text-xs px-2 py-1 rounded bg-amber-900/20 text-amber-500">Candles</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">Line</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">Depth</button>
+                </div>
+            </div>
+            <div class="h-96 bg-gray-900/50 rounded flex items-center justify-center">
+                <div class="text-center">
+                    <i data-feather="bar-chart-2" class="w-12 h-12 mx-auto text-amber-500 mb-4"></i>
+                    <h3 class="text-xl font-medium mb-2">Interactive Trading Chart</h3>
+                    <p class="text-gray-400 max-w-md mx-auto">Connect your exchange API to enable real-time charting with technical indicators and drawing tools.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+        
+        // Animate trading cards on load
+        document.addEventListener('DOMContentLoaded', () => {
+            anime({
+                targets: '.trading-card',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                easing: 'easeOutQuad'
+            });
+        });
+    </script>
+</body>
+</html>
