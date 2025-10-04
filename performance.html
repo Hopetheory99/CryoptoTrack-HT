@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Performance - CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                Portfolio Performance Analytics
+            </h1>
+            <div class="flex space-x-4">
+                <a href="index.html" class="flex items-center text-amber-500 hover:text-amber-400">
+                    <i data-feather="arrow-left" class="mr-2"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Performance Summary Card -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Portfolio Summary</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-400">Total Value</p>
+                        <p class="text-2xl font-bold">$284,750</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">24h Change</p>
+                        <p class="text-2xl font-bold text-green-500">+3.42%</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">7D Change</p>
+                        <p class="text-2xl font-bold text-red-500">-1.85%</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">30D Change</p>
+                        <p class="text-2xl font-bold text-green-500">+12.67%</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Metrics Card -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Risk Metrics</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-400">Volatility (30D)</p>
+                        <p class="text-2xl font-bold">24.5%</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Sharpe Ratio</p>
+                        <p class="text-2xl font-bold">1.42</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Max Drawdown</p>
+                        <p class="text-2xl font-bold text-red-500">-18.3%</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-400">Beta</p>
+                        <p class="text-2xl font-bold">0.87</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Charts -->
+        <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-500">Historical Performance</h2>
+                <div class="flex space-x-2">
+                    <button class="text-xs px-2 py-1 rounded bg-amber-900/20 text-amber-500">1M</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">3M</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">6M</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">1Y</button>
+                    <button class="text-xs px-2 py-1 rounded hover:bg-gray-700">ALL</button>
+                </div>
+            </div>
+            <div class="h-96">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Asset Allocation -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Asset Allocation</h2>
+                <div class="h-64">
+                    <canvas id="allocationChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Top Performers</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center mr-3">
+                                <i data-feather="star" class="w-4 h-4 text-amber-500"></i>
+                            </div>
+                            <span>Ethereum (ETH)</span>
+                        </div>
+                        <span class="text-green-500 font-bold">+32.4%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center mr-3">
+                                <i data-feather="trending-up" class="w-4 h-4 text-green-500"></i>
+                            </div>
+                            <span>Solana (SOL)</span>
+                        </div>
+                        <span class="text-green-500 font-bold">+28.1%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center mr-3">
+                                <i data-feather="trending-down" class="w-4 h-4 text-red-500"></i>
+                            </div>
+                            <span>Bitcoin (BTC)</span>
+                        </div>
+                        <span class="text-red-500 font-bold">-4.2%</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center mr-3">
+                                <i data-feather="zap" class="w-4 h-4 text-purple-500"></i>
+                            </div>
+                            <span>Polkadot (DOT)</span>
+                        </div>
+                        <span class="text-green-500 font-bold">+15.7%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Performance Chart
+            const perfCtx = document.getElementById('performanceChart').getContext('2d');
+            const perfChart = new Chart(perfCtx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({length: 30}, (_, i) => `${i+1} day${i>0?'s':''} ago`).reverse(),
+                    datasets: [{
+                        label: 'Portfolio Value',
+                        data: Array.from({length: 30}, () => Math.floor(Math.random() * 50000) + 250000),
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#9CA3AF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#9CA3AF' }
+                        }
+                    }
+                }
+            });
+
+            // Allocation Chart
+            const allocCtx = document.getElementById('allocationChart').getContext('2d');
+            const allocChart = new Chart(allocCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Bitcoin', 'Ethereum', 'Solana', 'Cardano', 'Other'],
+                    datasets: [{
+                        data: [35, 28, 15, 12, 10],
+                        backgroundColor: [
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(244, 63, 94, 0.8)',
+                            'rgba(139, 92, 246, 0.8)'
+                        ],
+                        borderColor: 'rgba(17, 24, 39, 0.8)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { 
+                            position: 'right',
+                            labels: { color: '#9CA3AF' }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
