@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap - CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+        .roadmap-timeline {
+            position: relative;
+        }
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2rem;
+            width: 2px;
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                Development Roadmap
+            </h1>
+            <a href="index.html" class="flex items-center text-amber-500 hover:text-amber-400">
+                <i data-feather="arrow-left" class="mr-2"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="roadmap-timeline space-y-8">
+            <!-- Q1 2024 -->
+            <div class="relative pl-12">
+                <div class="absolute left-0 w-4 h-4 rounded-full bg-amber-500 border-4 border-gray-900 transform -translate-x-1/2"></div>
+                <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                    <div class="flex items-center mb-4">
+                        <h2 class="text-xl font-bold text-amber-500">Q1 2024 - Foundation</h2>
+                        <span class="ml-auto text-sm bg-amber-900/20 text-amber-300 px-2 py-1 rounded-full">Completed</span>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Core dashboard architecture</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Basic investor management</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Static portfolio tracking</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Initial UI components</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Q2 2024 -->
+            <div class="relative pl-12">
+                <div class="absolute left-0 w-4 h-4 rounded-full bg-amber-500 border-4 border-gray-900 transform -translate-x-1/2"></div>
+                <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                    <div class="flex items-center mb-4">
+                        <h2 class="text-xl font-bold text-amber-500">Q2 2024 - Data Integration</h2>
+                        <span class="ml-auto text-sm bg-amber-500/20 text-amber-300 px-2 py-1 rounded-full">In Progress</span>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Live price API connections</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="check" class="text-green-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Portfolio value calculations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="activity" class="text-amber-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Interactive charts</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="activity" class="text-amber-500 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Risk analysis metrics</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Q3 2024 -->
+            <div class="relative pl-12">
+                <div class="absolute left-0 w-4 h-4 rounded-full bg-gray-500 border-4 border-gray-900 transform -translate-x-1/2"></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-400">Q3 2024 - Advanced Features</h2>
+                        <span class="ml-auto text-sm bg-gray-700 text-gray-300 px-2 py-1 rounded-full">Planned</span>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Automated reporting</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Portfolio rebalancing</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Tax calculation tools</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Q4 2024 -->
+            <div class="relative pl-12">
+                <div class="absolute left-0 w-4 h-4 rounded-full bg-gray-500 border-4 border-gray-900 transform -translate-x-1/2"></div>
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <h2 class="text-xl font-bold text-gray-400">Q4 2024 - Expansion</h2>
+                        <span class="ml-auto text-sm bg-gray-700 text-gray-300 px-2 py-1 rounded-full">Planned</span>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Mobile responsive design</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Multi-exchange integration</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="circle" class="text-gray-400 mr-2 mt-0.5 flex-shrink-0"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 bg-gray-800 border border-amber-500/30 rounded-lg p-6">
+            <h2 class="text-xl font-bold text-amber-500 mb-4">Current Development Metrics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="text-center p-4 bg-gray-700/50 rounded-lg">
+                    <div class="text-3xl font-bold text-amber-500">78%</div>
+                    <div class="text-sm text-gray-400 mt-1">Phase 2 Completion</div>
+                </div>
+                <div class="text-center p-4 bg-gray-700/50 rounded-lg">
+                    <div class="text-3xl font-bold text-amber-500">124</div>
+                    <div class="text-sm text-gray-400 mt-1">Tasks Completed</div>
+                </div>
+                <div class="text-center p-4 bg-gray-700/50 rounded-lg">
+                    <div class="text-3xl font-bold text-amber-500">32</div>
+                    <div class="text-sm text-gray-400 mt-1">Active Tasks</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
