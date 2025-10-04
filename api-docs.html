@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+        pre {
+            background-color: #1f2937;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            overflow-x: auto;
+        }
+        code {
+            color: #f59e0b;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                API Documentation
+            </h1>
+            <div class="flex space-x-4">
+                <a href="index.html" class="flex items-center text-amber-500 hover:text-amber-400">
+                    <i data-feather="arrow-left" class="mr-2"></i>
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 mb-6 glow-on-hover">
+            <h2 class="text-xl font-bold text-amber-500 mb-4">API Overview</h2>
+            <p class="mb-4">Our REST API allows you to programmatically access portfolio data, market prices, and analytics results.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <h3 class="font-medium mb-2">Base URL</h3>
+                    <pre><code>https://api.cryptoportfoliotracker.pro/v1</code></pre>
+                </div>
+                <div>
+                    <h3 class="font-medium mb-2">Authentication</h3>
+                    <pre><code>Authorization: Bearer your_api_key</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+            <!-- Market Data Endpoints -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Market Data Endpoints</h2>
+                
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">GET /market/prices</h3>
+                    <p class="mb-2">Retrieve latest market prices for all tracked cryptocurrencies.</p>
+                    <pre><code>curl -X GET "https://api.cryptoportfoliotracker.pro/v1/market/prices" \
+-H "Authorization: Bearer your_api_key"</code></pre>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">GET /market/history/:coinId</h3>
+                    <p class="mb-2">Get historical price data for a specific cryptocurrency.</p>
+                    <pre><code>curl -X GET "https://api.cryptoportfoliotracker.pro/v1/market/history/bitcoin?days=30" \
+-H "Authorization: Bearer your_api_key"</code></pre>
+                </div>
+            </div>
+
+            <!-- Portfolio Endpoints -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Portfolio Endpoints</h2>
+                
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">GET /portfolios</h3>
+                    <p class="mb-2">List all portfolios with basic information.</p>
+                    <pre><code>curl -X GET "https://api.cryptoportfoliotracker.pro/v1/portfolios" \
+-H "Authorization: Bearer your_api_key"</code></pre>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">GET /portfolios/:id</h3>
+                    <p class="mb-2">Get detailed information for a specific portfolio.</p>
+                    <pre><code>curl -X GET "https://api.cryptoportfoliotracker.pro/v1/portfolios/123" \
+-H "Authorization: Bearer your_api_key"</code></pre>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">POST /portfolios</h3>
+                    <p class="mb-2">Create a new portfolio.</p>
+                    <pre><code>curl -X POST "https://api.cryptoportfoliotracker.pro/v1/portfolios" \
+-H "Authorization: Bearer your_api_key" \
+-H "Content-Type: application/json" \
+-d '{"name":"My Portfolio","coins":{"bitcoin":0.5,"ethereum":10}}'</code></pre>
+                </div>
+            </div>
+
+            <!-- Analytics Endpoints -->
+            <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 glow-on-hover">
+                <h2 class="text-xl font-bold text-amber-500 mb-4">Analytics Endpoints</h2>
+                
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">GET /analytics/performance/:portfolioId</h3>
+                    <p class="mb-2">Get performance metrics for a portfolio.</p>
+                    <pre><code>curl -X GET "https://api.cryptoportfoliotracker.pro/v1/analytics/performance/123" \
+-H "Authorization: Bearer your_api_key"</code></pre>
+                </div>
+
+                <div class="mb-6">
+                    <h3 class="font-medium mb-2">GET /analytics/risk/:portfolioId</h3>
+                    <p class="mb-2">Get risk assessment for a portfolio.</p>
+                    <pre><code>curl -X GET "https://api.cryptoportfoliotracker.pro/v1/analytics/risk/123" \
+-H "Authorization: Bearer your_api_key"</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
