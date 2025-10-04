@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Analytics - CryptoPortfolio Tracker Pro</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        secondary: {
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-on-hover:hover {
+            box-shadow: 0 0 15px #f59e0b;
+        }
+        .apexcharts-tooltip {
+            background: #1F2937 !important;
+            border: 1px solid #374151 !important;
+            color: #F3F4F6 !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <div class="relative z-10 min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-black border-b border-amber-500 py-4 px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i data-feather="bar-chart-2" class="text-amber-500 w-8 h-8"></i>
+                <h1 class="text-2xl font-bold bg-gradient-to-r from-amber-500 to-amber-300 bg-clip-text text-transparent">
+                    Advanced Analytics
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="flex items-center text-amber-500 hover:text-amber-400">
+                    <i data-feather="arrow-left" class="mr-2"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- Timeframe Selector -->
+                <div class="mb-6 flex justify-between items-center">
+                    <h2 class="text-xl font-bold text-amber-500">Portfolio Analytics</h2>
+                    <div class="flex space-x-2">
+                        <button class="text-xs px-3 py-1 rounded bg-amber-900/20 text-amber-500 glow-on-hover">7D</button>
+                        <button class="text-xs px-3 py-1 rounded hover:bg-gray-700 glow-on-hover">1M</button>
+                        <button class="text-xs px-3 py-1 rounded hover:bg-gray-700 glow-on-hover">3M</button>
+                        <button class="text-xs px-3 py-1 rounded hover:bg-gray-700 glow-on-hover">1Y</button>
+                        <button class="text-xs px-3 py-1 rounded hover:bg-gray-700 glow-on-hover">ALL</button>
+                    </div>
+                </div>
+
+                <!-- Performance Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 glow-on-hover">
+                        <h3 class="font-medium text-amber-500 mb-4">Portfolio Growth</h3>
+                        <div id="growthChart" class="h-64"></div>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 glow-on-hover">
+                        <h3 class="font-medium text-amber-500 mb-4">Risk vs. Return</h3>
+                        <div id="riskReturnChart" class="h-64"></div>
+                    </div>
+                </div>
+
+                <!-- Correlation Matrix -->
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 mb-6 glow-on-hover">
+                    <h3 class="font-medium text-amber-500 mb-4">Asset Correlations</h3>
+                    <div id="correlationChart" class="h-96"></div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <p class="text-sm text-gray-400">Sharpe Ratio</p>
+                        <h3 class="text-2xl font-bold mt-1">1.42</h3>
+                        <p class="text-xs text-green-400 mt-2 flex items-center">
+                            <i data-feather="trending-up" class="w-3 h-3 mr-1"></i>
+                            <span>Good risk-adjusted return</span>
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <p class="text-sm text-gray-400">Volatility (30D)</p>
+                        <h3 class="text-2xl font-bold mt-1">24.8%</h3>
+                        <p class="text-xs text-yellow-400 mt-2 flex items-center">
+                            <i data-feather="alert-triangle" class="w-3 h-3 mr-1"></i>
+                            <span>Moderate volatility</span>
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <p class="text-sm text-gray-400">Max Drawdown</p>
+                        <h3 class="text-2xl font-bold mt-1">-18.3%</h3>
+                        <p class="text-xs text-red-400 mt-2 flex items-center">
+                            <i data-feather="alert-circle" class="w-3 h-3 mr-1"></i>
+                            <span>March 2023</span>
+                        </p>
+                    </div>
+                    <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 hover:border-amber-500 transition-colors glow-on-hover">
+                        <p class="text-sm text-gray-400">Beta (vs BTC)</p>
+                        <h3 class="text-2xl font-bold mt-1">0.87</h3>
+                        <p class="text-xs text-blue-400 mt-2 flex items-center">
+                            <i data-feather="activity" class="w-3 h-3 mr-1"></i>
+                            <span>Less volatile than market</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Portfolio Optimization -->
+                <div class="bg-gray-800 border border-amber-500/30 rounded-lg p-6 mb-6 glow-on-hover">
+                    <h3 class="font-medium text-amber-500 mb-4">Portfolio Optimization</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Risk Tolerance</label>
+                            <input type="range" min="1" max="10" value="6" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-xs text-gray-400 mt-1">
+                                <span>Low</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Optimization Goal</label>
+                            <select class="w-full bg-gray-700 border border-gray-600 rounded-md py-2 px-3 text-gray-200 focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                <option>Maximize Returns</option>
+                                <option>Minimize Volatility</option>
+                                <option>Sharpe Ratio</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button class="bg-amber-500 hover:bg-amber-600 text-black px-4 py-2 rounded-md font-medium flex items-center space-x-2 glow-on-hover">
+                                <i data-feather="zap" class="w-4 h-4"></i>
+                                <span>Optimize Portfolio</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Efficient Frontier -->
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-4 glow-on-hover">
+                    <h3 class="font-medium text-amber-500 mb-4">Efficient Frontier</h3>
+                    <div id="efficientFrontierChart" class="h-96"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+
+            // Growth Chart (Area)
+            var growthOptions = {
+                series: [{
+                    name: 'Portfolio Value',
+                    data: [12000, 12500, 11800, 13200, 14000, 14500, 15200]
+                }],
+                chart: {
+                    type: 'area',
+                    height: '100%',
+                    background: 'transparent',
+                    toolbar: {
+                        show: false
+                    },
+                    zoom: {
+                        enabled: false
+                    }
+                },
+                colors: ['#f59e0b'],
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'smooth',
+                    width: 2
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shadeIntensity: 1,
+                        opacityFrom: 0.7,
+                        opacityTo: 0.1,
+                        stops: [0, 100]
+                    }
+                },
+                xaxis: {
+                    categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    },
+                    axisBorder: {
+                        show: false
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        },
+                        formatter: function (value) {
+                            return "$" + value.toLocaleString();
+                        }
+                    }
+                },
+                grid: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)'
+                },
+                tooltip: {
+                    theme: 'dark'
+                }
+            };
+            var growthChart = new ApexCharts(document.querySelector("#growthChart"), growthOptions);
+            growthChart.render();
+
+            // Risk-Return Chart (Scatter)
+            var riskReturnOptions = {
+                series: [{
+                    name: 'Assets',
+                    data: [
+                        { x: 12.5, y: 23.4 },
+                        { x: 8.2, y: 15.1 },
+                        { x: 18.7, y: 32.5 },
+                        { x: 6.8, y: 12.3 },
+                        { x: 14.3, y: 28.7 },
+                        { x: 9.5, y: 18.4 }
+                    ]
+                }],
+                chart: {
+                    type: 'scatter',
+                    height: '100%',
+                    background: 'transparent',
+                    toolbar: {
+                        show: false
+                    }
+                },
+                colors: ['#f59e0b'],
+                xaxis: {
+                    title: {
+                        text: 'Risk (Volatility %)',
+                        style: {
+                            color: '#9CA3AF'
+                        }
+                    },
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    }
+                },
+                yaxis: {
+                    title: {
+                        text: 'Return (%)',
+                        style: {
+                            color: '#9CA3AF'
+                        }
+                    },
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    }
+                },
+                grid: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)'
+                },
+                tooltip: {
+                    theme: 'dark'
+                }
+            };
+            var riskReturnChart = new ApexCharts(document.querySelector("#riskReturnChart"), riskReturnOptions);
+            riskReturnChart.render();
+
+            // Correlation Matrix (Heatmap)
+            var correlationOptions = {
+                series: [{
+                    name: 'BTC',
+                    data: [1, 0.78, 0.65, 0.42, 0.35]
+                }, {
+                    name: 'ETH',
+                    data: [0.78, 1, 0.58, 0.51, 0.38]
+                }, {
+                    name: 'SOL',
+                    data: [0.65, 0.58, 1, 0.45, 0.52]
+                }, {
+                    name: 'ADA',
+                    data: [0.42, 0.51, 0.45, 1, 0.27]
+                }, {
+                    name: 'DOT',
+                    data: [0.35, 0.38, 0.52, 0.27, 1]
+                }],
+                chart: {
+                    type: 'heatmap',
+                    height: '100%',
+                    background: 'transparent',
+                    toolbar: {
+                        show: false
+                    }
+                },
+                dataLabels: {
+                    enabled: true,
+                    style: {
+                        colors: ['#fff']
+                    }
+                },
+                colors: ["#111827"],
+                xaxis: {
+                    categories: ['BTC', 'ETH', 'SOL', 'ADA', 'DOT'],
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    }
+                },
+                plotOptions: {
+                    heatmap: {
+                        colorScale: {
+                            ranges: [{
+                                from: -1,
+                                to: 0,
+                                color: '#EF4444',
+                                name: 'Negative'
+                            }, {
+                                from: 0,
+                                to: 0.3,
+                                color: '#F59E0B',
+                                name: 'Weak'
+                            }, {
+                                from: 0.3,
+                                to: 0.7,
+                                color: '#10B981',
+                                name: 'Moderate'
+                            }, {
+                                from: 0.7,
+                                to: 1,
+                                color: '#3B82F6',
+                                name: 'Strong'
+                            }]
+                        }
+                    }
+                }
+            };
+            var correlationChart = new ApexCharts(document.querySelector("#correlationChart"), correlationOptions);
+            correlationChart.render();
+
+            // Efficient Frontier Chart
+            var efficientFrontierOptions = {
+                series: [{
+                    name: 'Efficient Frontier',
+                    data: [
+                        { x: 8, y: 12 },
+                        { x: 10, y: 16 },
+                        { x: 12, y: 20 },
+                        { x: 14, y: 24 },
+                        { x: 16, y: 26 },
+                        { x: 18, y: 27 },
+                        { x: 20, y: 27.5 }
+                    ]
+                }, {
+                    name: 'Current Portfolio',
+                    data: [{ x: 14.3, y: 22.7 }]
+                }],
+                chart: {
+                    type: 'line',
+                    height: '100%',
+                    background: 'transparent',
+                    toolbar: {
+                        show: false
+                    }
+                },
+                colors: ['#f59e0b', '#3B82F6'],
+                stroke: {
+                    width: [2, 2],
+                    curve: 'smooth',
+                    dashArray: [0, 0]
+                },
+                markers: {
+                    size: [0, 6],
+                    strokeWidth: 0,
+                    fillOpacity: 1,
+                    hover: {
+                        size: 8
+                    }
+                },
+                xaxis: {
+                    title: {
+                        text: 'Risk (Standard Deviation %)',
+                        style: {
+                            color: '#9CA3AF'
+                        }
+                    },
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    }
+                },
+                yaxis: {
+                    title: {
+                        text: 'Expected Return (%)',
+                        style: {
+                            color: '#9CA3AF'
+                        }
+                    },
+                    labels: {
+                        style: {
+                            colors: '#9CA3AF'
+                        }
+                    }
+                },
+                grid: {
+                    borderColor: 'rgba(255, 255, 255, 0.1)'
+                },
+                tooltip: {
+                    theme: 'dark'
+                }
+            };
+            var efficientFrontierChart = new ApexCharts(document.querySelector("#efficientFrontierChart"), efficientFrontierOptions);
+            efficientFrontierChart.render();
+        });
+    </script>
+</body>
+</html>
